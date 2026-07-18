@@ -6,12 +6,13 @@ import { SCORED_EVENTS } from '@/lib/config/events';
 import { ALL_TEAMS } from '@/lib/scoring/types';
 import LiveHeader from '@/components/live/LiveHeader';
 import StandingsHero from '@/components/live/StandingsHero';
-import EventResultsList from '@/components/live/EventResultsList';
-import AwardsReveal from '@/components/live/AwardsReveal';
-import LiveNav from '@/components/live/LiveNav';
 
+/**
+ * Spectator view: one full-screen, no-scroll live scoreboard. Just the
+ * standings — per-event results and awards are captain-only (in /admin).
+ */
 export default function LiveClient({ initial }: { initial: ScoreboardInitial }) {
-  const { results, awards, flashEventId } = useScoreboard(initial);
+  const { results } = useScoreboard(initial);
   const pointsMaps = [...results.values()].map((r) => r.points ?? {});
   const standings = deriveStandings(pointsMaps);
   const firsts = firstsByTeam(pointsMaps);
@@ -26,12 +27,17 @@ export default function LiveClient({ initial }: { initial: ScoreboardInitial }) 
   const current = cur ? { label: cur.ev.label, phase: cur.started ? 'In progress' : 'Up next' } : null;
 
   return (
-    <main id="top" className="mx-auto min-h-screen max-w-2xl pb-24">
+    <main className="mx-auto flex h-[100dvh] max-w-2xl flex-col overflow-hidden">
       <LiveHeader completed={completed} current={current} />
       <StandingsHero standings={standings} firsts={firsts} />
-      <EventResultsList results={results} flashEventId={flashEventId} />
-      <AwardsReveal awards={awards} />
-      <LiveNav />
+      <footer className="shrink-0 border-t border-cream/10 bg-field-footer">
+        <a
+          href="/directions"
+          className="block py-3 text-center text-[11px] font-extrabold uppercase tracking-[0.16em] text-team-yellow"
+        >
+          Rules ›
+        </a>
+      </footer>
     </main>
   );
 }

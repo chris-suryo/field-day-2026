@@ -8,7 +8,7 @@ export default function LiveHeader({
   current: { label: string; phase: string } | null;
 }) {
   return (
-    <header className="sticky top-0 z-10 bg-field-ink/95 backdrop-blur">
+    <header className="shrink-0 bg-field-ink">
       <div className="flex items-center justify-between px-4 pb-2 pt-3">
         <div className="flex items-center gap-2.5">
           <span className="flex items-center gap-1.5 rounded-md bg-cream/10 px-2 py-1">
